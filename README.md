@@ -51,7 +51,7 @@ That creates the `vendor/` folder the plugin needs. Then activate the plugin und
 
 ### 3. Set your spending limits
 
-Each run costs roughly 10 to 15 US cents with the default model (Claude Sonnet 5.5). The plugin has three limits, all adjustable:
+Each run costs roughly 5 to 15 US cents, depending on the size of the pages read, with the default model (Claude Sonnet 5.5). The plugin has three limits, all adjustable:
 
 | Setting | Constant | Default | What it does |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Publish the page. Admins who view it before setup is finished see a yellow note 
 | Another proxy, load balancer or managed WordPress host | `HTTP_X_FORWARDED_FOR` |
 | Some Nginx setups | `HTTP_X_REAL_IP` |
 
-Only pick a forwarded header if your site really is behind that proxy: otherwise visitors can fake it to get around the per-visitor limit. The site-wide caps still hold either way. If you're not sure, ask your host which header carries the client IP.
+With `HTTP_X_FORWARDED_FOR`, the plugin uses the last address in the header, the one your proxy added. Only pick a forwarded header if your site really is behind that proxy: otherwise visitors can fake it to get around the per-visitor limit. The site-wide caps still hold either way. If you're not sure, ask your host which header carries the client IP.
 
 **Request time limits.** The plugin asks PHP for up to 180 seconds per run. Some hosts, proxies and CDNs cut requests off sooner (Cloudflare's free plan stops at 100 seconds). If visitors see "We couldn't reach the triple builder" after about a minute, ask your host to allow longer requests to `/wp-json/semantic-triple-builder/v1/triples`.
 

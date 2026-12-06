@@ -281,7 +281,9 @@ function stb_visitor_key() {
 	$ip = '';
 	foreach ( array_unique( array( $header, 'REMOTE_ADDR' ) ) as $h ) {
 		if ( ! empty( $_SERVER[ $h ] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			$ip = trim( explode( ',', (string) $_SERVER[ $h ] )[0] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$list = array_filter( array_map( 'trim', explode( ',', (string) $_SERVER[ $h ] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			// In X-Forwarded-For the visitor controls the left side; the last entry is the one your proxy added.
+			$ip = (string) end( $list );
 			break;
 		}
 	}

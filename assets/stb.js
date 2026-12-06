@@ -83,6 +83,8 @@
 			btn.disabled = false;
 			if (!res.ok || !res.j || !res.j.triples) {
 				var msg = (res.j && res.j.message) ? res.j.message : 'Something went wrong. Please try again later.';
+				// WordPress rejects an expired security token before the plugin sees the request.
+				if (res.j && (res.j.code === 'rest_cookie_invalid_nonce' || res.j.code === 'rest_forbidden')) { msg = 'Your session expired. Please refresh the page and try again.'; }
 				setStatus(esc(msg) + fallback, 'error');
 				return;
 			}

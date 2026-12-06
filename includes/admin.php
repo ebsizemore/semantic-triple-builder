@@ -188,7 +188,7 @@ function stb_settings_page() {
 				stb_field_text( 'model', __( 'Claude model', 'semantic-triple-builder' ), __( 'Default claude-sonnet-5-5. If you change it, update the prices below to match.', 'semantic-triple-builder' ) );
 				stb_field_text( 'per_visitor_daily', __( 'Reports per visitor per day', 'semantic-triple-builder' ), __( 'Default 1. Use 0 for no per-visitor limit (the daily caps still apply).', 'semantic-triple-builder' ), 'number' );
 				stb_field_text( 'daily_runs', __( 'Runs per day, whole site', 'semantic-triple-builder' ), __( 'Default 50. When reached, the tool tells visitors to come back tomorrow.', 'semantic-triple-builder' ), 'number' );
-				stb_field_text( 'daily_usd', __( 'Spend cap per day, US dollars', 'semantic-triple-builder' ), __( 'Default 5. Estimated from the tokens each run uses. A run usually costs 10 to 15 cents with the default model.', 'semantic-triple-builder' ), 'number', '0.01' );
+				stb_field_text( 'daily_usd', __( 'Spend cap per day, US dollars', 'semantic-triple-builder' ), __( 'Default 5. Estimated from the tokens each run uses. A run usually costs 5 to 15 cents with the default model, depending on the size of the pages read.', 'semantic-triple-builder' ), 'number', '0.01' );
 				stb_field_text( 'price_input_mtok', __( 'Input price per million tokens', 'semantic-triple-builder' ), __( 'Default 2 (Claude Sonnet 5.5). Used only to estimate spend. Check anthropic.com/pricing for your model.', 'semantic-triple-builder' ), 'number', '0.01' );
 				stb_field_text( 'price_output_mtok', __( 'Output price per million tokens', 'semantic-triple-builder' ), __( 'Default 10 (Claude Sonnet 5.5).', 'semantic-triple-builder' ), 'number', '0.01' );
 				stb_field_select(
@@ -228,7 +228,7 @@ function stb_locked_note( $name ) {
 function stb_field_key( $src ) {
 	echo '<tr><th scope="row"><label for="stb-api-key">' . esc_html__( 'Anthropic API key', 'semantic-triple-builder' ) . '</label></th><td>';
 	if ( in_array( $src, array( 'constant', 'env' ), true ) ) {
-		echo '<p>' . esc_html__( 'Set outside WordPress, so it isn\'t shown or editable here.', 'semantic-triple-builder' ) . '</p>';
+		echo '<p>' . esc_html__( 'Set in wp-config.php or the server environment, so it isn\'t shown or editable here.', 'semantic-triple-builder' ) . '</p>';
 	} else {
 		$placeholder = 'saved' === $src ? __( 'A key is saved. Leave blank to keep it.', 'semantic-triple-builder' ) : 'sk-ant-...';
 		echo '<input type="password" id="stb-api-key" name="' . esc_attr( STB_OPTION ) . '[api_key]" value="" class="regular-text" autocomplete="off" placeholder="' . esc_attr( $placeholder ) . '">';
