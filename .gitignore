@@ -1,0 +1,15 @@
+# Installed by Composer; release zips include it
+/vendor/
+
+# Never commit secrets
+.env
+.env.*
+wp-config.php
+*.key
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.zip

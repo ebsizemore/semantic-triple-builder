@@ -1,0 +1,26 @@
+# When you push a tag like v1.0.0, build an installable plugin zip (vendor folder included)
+# and attach it to a GitHub release. Users can then upload that zip in wp-admin without Composer.
+name: Release zip
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer
+      - run: composer install --no-dev --optimize-autoloader --no-interaction
+      - name: Package
+        run: |
+          mkdir -p build/semantic-triple-builder
+          cp -r semantic-triple-builder.php uninstall.php includes assets vendor README.md LICENSE config-example.php build/semantic-triple-builder/
+          cd build && zip -r ../semantic-triple-builder.zip semantic-triple-builder
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: semantic-triple-builder.zip
