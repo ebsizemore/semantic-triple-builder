@@ -21,6 +21,7 @@
 	margin: 0 auto;
 }
 .stb *, .stb *::before, .stb *::after { box-sizing: border-box; }
+.stb [hidden] { display: none !important; }
 .stb-step { background: var(--stb-bg); border: 1px solid var(--stb-border); border-radius: var(--stb-radius); padding: 24px; margin: 0 0 20px; }
 .stb-step h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 1.2em; }
 .stb-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--stb-accent); color: var(--stb-accent-text); font-size: 14px; font-weight: 700; flex: none; }
