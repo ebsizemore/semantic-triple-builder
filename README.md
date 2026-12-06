@@ -2,7 +2,7 @@
 
 A free tool you can put on any WordPress page. A visitor enters a brand name and a few page addresses, and Claude (Anthropic's AI) reads those pages and writes a list of semantic triples for the brand's voice documentation: short Subject, Predicate, Object statements like *Acme Analytics | offers | inventory forecasting*. The results are checked for common mistakes and can be downloaded as a CSV.
 
-The method is based on the article [How (and Why) to Create a List of Semantic Triples for Your Brand Voice Documentation](https://www.linkedin.com/pulse/how-why-create-list-semantic-triples-your-brand-voice-sizemore-8pjbc/) and published on [eSizemore.com/semantic-triple-builder]([https://www.linkedin.com/pulse/how-why-create-list-semantic-triples-your-brand-voice-sizemore-8pjbc/](https://esizemore.com/semantic-triple-builder/)) by Everett Sizemore.
+The method is based on the article [How (and Why) to Create a List of Semantic Triples for Your Brand Voice Documentation](https://www.linkedin.com/pulse/how-why-create-list-semantic-triples-your-brand-voice-sizemore-8pjbc/) and published on [eSizemore.com/semantic-triple-builder](https://esizemore.com/semantic-triple-builder/) by Everett Sizemore.
 
 ## What you need to provide
 
